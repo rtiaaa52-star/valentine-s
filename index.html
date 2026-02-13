@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Kenangan Cinta Kita</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Hadiah Valentine spesial untuk pasangan tercinta. Ruang digital penuh kenangan dan cinta.">
+    <meta name="author" content="Antigravity">
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #600000;
+            --maroon-bright: #900000;
+            --maroon-light: #A52A2A;
+            --pink-pastel: #FFD1DC;
+            --cream: #FFFDF5;
+            --text-dark: #2D2D2D;
+            --text-muted: #666;
+            --soft-white: #FFFFFF;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--maroon);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--maroon-bright);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fffafb;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 45c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5zm-15-5c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z' fill='%23ffb6c1' fill-opacity='0.05'/%3E%3C/svg%3E");
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--maroon);
+            font-weight: 700;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .heart-loader {
+            width: 60px;
+            height: 60px;
+            background: #FFB6C1;
+            /* Pink Pastel */
+            transform: rotate(-45deg);
+            animation: pulse 1.2s infinite;
+        }
+
+        .heart-loader::before,
+        .heart-loader::after {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart-loader::before {
+            top: -30px;
+            left: 0;
+        }
+
+        .heart-loader::after {
+            top: 0;
+            left: 30px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: rotate(-45deg) scale(0.8);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(1.1);
+            }
+
+            100% {
+                transform: rotate(-45deg) scale(0.8);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            background: radial-gradient(circle at center, #ffffff 0%, #fff0f5 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 30c0-5 5-10 10-10s10 5 10 10-5 10-10 10-10-5-10-10zm-20 0c0-5 5-10 10-10s10 5 10 10-5 10-10 10-10-5-10-10z' fill='%23ffb6c1' fill-opacity='0.15'/%3E%3Cpath d='M25 75c0-5 5-5 5-5s0-5 5-5 5 5 5 5 0 5-5 5-5 0-5-5zm50 0c0-5 5-5 5-5s0-5 5-5 5 5 5 5 0 5-5 5-5 0-5-5z' fill='%23ff69b4' fill-opacity='0.1'/%3E%3Ccircle cx='15' cy='15' r='5' fill='%23ffc0cb' fill-opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .hero-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 3rem);
+            /* Ukuran lebih kecil */
+            color: var(--maroon);
+            margin-bottom: 25px;
+            letter-spacing: 0;
+            /* Gaya script lebih baik tanpa letter-spacing negatif */
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            color: var(--text-muted);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-12px);
+            }
+
+            60% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 120px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .reveal-box {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+        }
+
+        .reveal-box.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Story Grid */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .story-grid.reverse {
+            grid-template-columns: 1.2fr 1fr;
+        }
+
+        @media (max-width: 850px) {
+
+            .story-grid,
+            .story-grid.reverse {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .story-grid div:nth-child(1) {
+                order: 2;
+            }
+
+            .story-grid div:nth-child(2) {
+                order: 1;
+            }
+        }
+
+        .image-container {
+            width: 100%;
+            height: 450px;
+            background: #eee;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.08);
+        }
+
+        .story-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .story-content p {
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* Large Animated Heart for Image Slots */
+        .big-heart-box {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--pink-pastel);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .big-heart-animated {
+            font-size: 20rem;
+            background: linear-gradient(45deg, #FFB6C1, #FF69B4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse-main 2.5s infinite ease-in-out;
+            filter: drop-shadow(0 0 40px rgba(255, 182, 193, 0.6));
+            user-select: none;
+        }
+
+        .hero-heart {
+            font-size: 6rem;
+            background: linear-gradient(45deg, #FFB6C1, #FF1493);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            display: inline-flex;
+            gap: 20px;
+            align-items: center;
+            animation: pulse-hero 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.5));
+        }
+
+        .hero-heart span {
+            display: inline-block;
+        }
+
+        .hero-heart .chocolate {
+            font-size: 6rem;
+            background: linear-gradient(135deg, #4e2a1e, #2d160d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3)) brightness(1.1);
+            transform: perspective(500px) rotateY(-10deg);
+        }
+
+        .hero-heart .flower {
+            font-size: 5.5rem;
+            background: linear-gradient(135deg, #ff99aa, #ff4477);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 12px rgba(255, 105, 180, 0.4)) contrast(1.2);
+            transform: perspective(500px) rotateY(10deg);
+        }
+
+        .hero-heart .main-heart {
+            font-size: 7rem;
+            background: linear-gradient(45deg, #FFB6C1, #FF1493);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 10px 20px rgba(255, 20, 147, 0.5));
+            z-index: 2;
+        }
+
+        @keyframes pulse-hero {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse-main {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* Memory Section */
+        .memories-container {
+            background: var(--soft-white);
+            border-radius: 50px;
+            padding: 80px 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .memory-card {
+            background: var(--cream);
+            padding: 40px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            border-left: 6px solid var(--maroon);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.02) translateX(15px);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Tag cloud */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .tag {
+            padding: 12px 25px;
+            background: var(--pink-pastel);
+            color: var(--maroon);
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .tag:hover {
+            background: var(--maroon);
+            color: white;
+            transform: translateY(-5px) rotate(2deg);
+            cursor: pointer;
+        }
+
+        .tag.active {
+            background: var(--maroon-bright);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Detail Display Area */
+        #reason-detail {
+            margin: 40px auto 0;
+            max-width: 600px;
+            min-height: 80px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-style: italic;
+            color: var(--maroon-light);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        #reason-detail.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #reason-detail::before {
+            content: '"';
+            font-size: 3rem;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.1;
+            font-family: serif;
+        }
+
+        /* Secret Button */
+        .btn-premium {
+            background: var(--maroon);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 100px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(96, 0, 0, 0.2);
+            transition: var(--transition);
+            margin-top: 40px;
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.05) translateY(-5px);
+            background: var(--maroon-bright);
+            box-shadow: 0 20px 45px rgba(96, 0, 0, 0.3);
+        }
+
+        /* Letter Section */
+        #surprise-section {
+            display: none;
+            padding: 100px 24px;
+            background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+        }
+
+        .letter {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 100px 80px;
+            border-radius: 4px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+            position: relative;
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+            .letter {
+                padding: 60px 40px;
+            }
+        }
+
+        .letter::before {
+            content: '❤';
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            font-size: 3rem;
+            color: var(--pink-pastel);
+            opacity: 0.5;
+        }
+
+        /* Floating Animation */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatAway 5s linear forwards;
+        }
+
+        @keyframes floatAway {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1.5) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            padding: 60px;
+            text-align: center;
+            background: var(--cream);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Typewriter Cursor */
+        .typing::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+
+        /* Welcome Overlay */
+        #welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fffafa;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        #welcome-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .welcome-card {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 182, 193, 0.3);
+            border: 2px solid var(--pink-pastel);
+            max-width: 90%;
+        }
+
+        .welcome-card h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--maroon);
+            margin-bottom: 20px;
+        }
+
+        .pulse-btn {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse-simple 2s infinite;
+        }
+
+        @keyframes pulse-simple {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Big Gift & Flower Reveal */
+        .gift-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 50px;
+            perspective: 1000px;
+        }
+
+        .big-gift {
+            font-size: 15rem;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+            user-select: none;
+            animation: pulse-simple 2s infinite;
+        }
+
+        .big-gift:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .big-gift.open {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        .big-flower {
+            font-size: 22rem;
+            /* Ukuran lebih besar untuk buket */
+            display: none;
+            animation: bloom 2.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 25px 80px rgba(255, 0, 0, 0.5));
+            /* Glow merah mawar */
+            user-select: none;
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0) rotate(-45deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(10deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        #surprise-letter-content {
+            display: none;
+            width: 100%;
+        }
+
+        /* Love Music Dock */
+        #hidden-player-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            border: 2px solid var(--pink-pastel);
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        #hidden-player-container.show {
+            opacity: 1;
+        }
+
+        #hidden-player-container.expanded {
+            width: 300px;
+            height: 80px;
+            border-radius: 12px;
+        }
+
+        .music-heart-icon {
+            font-size: 3.5rem;
+            color: #FF69B4;
+            animation: pulse-music 1.5s infinite;
+            display: block;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+
+        #hidden-player-container.expanded .music-heart-icon {
+            display: none;
+        }
+
+        #hidden-player-container iframe {
+            display: none;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        #hidden-player-container.expanded iframe {
+            display: block;
+        }
+
+        @keyframes pulse-music {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: clamp(1.8rem, 10vw, 2.5rem);
+                line-height: 1.2;
+            }
+
+            .big-gift {
+                font-size: 8rem;
+            }
+
+            .big-flower {
+                font-size: 12rem;
+            }
+
+            .letter {
+                padding: 30px 20px;
+                margin: 0 10px;
+            }
+
+            #hidden-player-container.expanded {
+                width: 260px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            #hidden-player-container {
+                width: 70px;
+                height: 70px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .music-heart-icon {
+                font-size: 2.5rem;
+            }
+
+            .tag-cloud {
+                gap: 8px;
+            }
+
+            .tag {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Welcome Overlay -->
+    <div id="welcome-overlay">
+        <div class="welcome-card">
+            <h1>Halo, ada pesan kecil buat kamu...</h1>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">(Pake earphone ya biar lebih kerasa ✨)</p>
+            <button class="pulse-btn" id="start-btn">Buka Hadiah 🎁</button>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="heart-loader"></div>
+    </div>
+
+    <!-- Heart Background -->
+    <div id="heart-container"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:90;"></div>
+
+    <!-- Hero -->
+    <div class="hero" id="top-section">
+        <div class="hero-content" id="hero-content">
+            <div class="hero-heart" id="hero-heart-start" title="Klik untuk mulai!">
+                <span class="flower">🌸</span>
+                <span class="main-heart">❤</span>
+                <span class="chocolate">🍫</span>
+            </div>
+            <h3 class="cursive" style="font-size: 1.8rem; color: var(--maroon-light); margin-bottom: 15px;">Hai
+                kamu...</h3>
+            <h1 id="main-title">Happy Valentine's Day buat Kamu</h1>
+            <p>Mungkin kita cuma biasa ngobrol lewat layar, tapi buatku, chattingan sama kamu itu selalu jadi bagian
+                yang seru setiap harinya. Aku bikin website sederhana ini cuma buat merangkum hal-hal kecil yang aku
+                suka tentang kamu.</p>
+            <p class="cursive" style="font-size: 1.2rem; margin-top: 20px;">Scroll pelan-pelan ya...</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--maroon)" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Our Story -->
+    <section>
+        <div class="section-title reveal-box">
+            <h2>Tentang Kamu</h2>
+            <p>Dari sudut pandangku yang diam-diam memperhatikan...</p>
+        </div>
+
+        <div class="story-grid reverse reveal-box">
+            <div class="image-container">
+                <div class="big-heart-box">
+                    <div class="big-heart-animated">❤</div>
+                </div>
+            </div>
+            <div class="story-content">
+                <h3 class="cursive">Waktu Pertama Kenal</h3>
+                <p>Ingat gak pas kita pertama kali chattingan? Awalnya aku pikir cuma bakal jadi obrolan biasa, tapi
+                    ternyata kita nyambung banget. Meskipun cuma lewat ketikan, aku ngerasa kamu orang yang asik diajak
+                    ngobrol.</p>
+                <p>Lucu aja, kadang hal-hal random yang kita bahas malah bikin hari-hariku jadi lebih berwarna.</p>
+            </div>
+        </div>
+
+        <div class="story-grid reveal-box">
+            <div class="story-content">
+                <h3 class="cursive">Obrolan Kita</h3>
+                <p>Kadang aku lupa kalau kita bahkan belum pernah ketemu langsung. Caramu cerita dan caramu nanggepin
+                    hal-hal aneh yang aku sampein selalu bikin aku ngerasa kalau kamu itu beneran ada buat aku, meskipun
+                    cuma di balik layar.</p>
+                <p>Makasih ya udah mau jadi temen ngobrol yang seru selama ini.</p>
+            </div>
+            <div class="image-container">
+                <div class="big-heart-box">
+                    <div class="big-heart-animated">❤</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Small Moments -->
+    <section>
+        <div class="memories-container reveal-box">
+            <div class="section-title">
+                <h2>Hal-Hal Kecil</h2>
+                <p>Yang diam-diam paling aku syukuri...</p>
+            </div>
+
+            <div class="memory-card">
+                <h4 style="margin-bottom: 10px; font-weight: 700;">Pas Notif Muncul</h4>
+                <p>Jujur, tiap liat nama kamu muncul di layar hp, aku pasti langsung pengen buka. Rasanya kaya ada
+                    semangat tambahan buat lanjutin kegiatan hari itu.</p>
+            </div>
+
+            <div class="memory-card">
+                <h4 style="margin-bottom: 10px; font-weight: 700;">Playlist Dari Kamu</h4>
+                <p>Lagu-lagu yang pernah kamu kirim ke aku semuanya asik. Sekarang lagu-lagu itu jadi sering aku
+                    dengerin pas lagi santai atau pas lagi inget-inget obrolan kita.</p>
+            </div>
+
+            <div class="memory-card">
+                <h4 style="margin-bottom: 10px; font-weight: 700;">Deep Talk Malem-Malem</h4>
+                <p>Momen pas kita bahas hal-hal serius atau sekadar ketawa-ketawa di telepon itu berkesan banget buat
+                    aku. Jarang-jarang aku bisa nemu orang yang nyambung diajak ngomong gini.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Hidden Reasons -->
+    <section style="text-align: center;">
+        <div class="reveal-box">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Mengapa Kamu?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 40px;">Karena ada seribu alasan, tapi ini adalah beberapa
+                yang paling utama:</p>
+
+            <div class="tag-cloud" id="reason-tags">
+                <!-- Data populated via script -->
+            </div>
+
+            <div id="reason-detail">Klik salah satu alasan di atas...</div>
+
+            <div style="margin-top: 80px;">
+                <p class="cursive" style="font-size: 1.5rem; color: var(--maroon-light);">Ada satu pesan terakhir yang
+                    ingin kusampaikan...</p>
+                <button class="btn-premium" id="btn-reveal">Buka Hadiah Besar 🎁</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Surprise Section -->
+    <div id="surprise-section">
+        <div class="gift-container" id="gift-reveal-area">
+            <div class="big-gift" id="actual-gift">🎁</div>
+            <div class="big-flower" id="actual-flower">💐</div>
+        </div>
+
+        <div id="surprise-letter-content">
+            <div class="letter reveal-box">
+                <h2 class="cursive" style="font-size: 3rem; margin-bottom: 40px; color: var(--maroon);">Halo,</h2>
+                <p>Mungkin ini kedengerannya agak random, tapi lewat website ini aku cuma mau bilang makasih. Makasih
+                    udah
+                    ada dan jadi temen yang asik buat aku. Meskipun kita belum pernah ketemu langsung, ngobrol sama kamu
+                    itu
+                    salah satu hal yang paling aku suka.</p>
+                <br>
+                <p>Kadang aku mikir, keren juga ya kita bisa deket padahal cuma lewat internet. Aku harap kita bisa
+                    tetep
+                    begini, atau bahkan lebih baik lagi ke depannya. Siapa tahu suatu saat nanti kita bisa beneran
+                    ketemu
+                    dan ngobrol langsung tanpa harus lewat layar hp.</p>
+                <br>
+                <p>Pokoknya, tetep jadi kamu yang sekarang ya. Happy Valentine's Day!</p>
+                <br><br>
+                <p style="text-align: right; color: var(--text-muted);">Seseorang yang seneng kenal kamu,</p>
+                <p style="text-align: right; font-weight: 700; font-size: 1.2rem; color: var(--maroon);">Love ❤</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Love Music Dock -->
+    <div id="hidden-player-container" title="Klik untuk musik!">
+        <div class="music-heart-icon">❤</div>
+        <div id="spotify-placeholder"></div>
+    </div>
+
+    <footer>
+        &copy; 2026 Hadiah dari Hati. Dibuat dengan cinta untuk satu orang yang paling istimewa.
+    </footer>
+
+    <script>
+        const reasons = [
+            { tag: "Orangnya Baik", msg: "Meskipun kita cuma chat, aku bisa ngerasa kalau kamu itu orangnya tulus dan punya hati yang baik." },
+            { tag: "Gaya Chatmu", msg: "Gaya ngetik kamu unik. Kadang bisa bikin aku ketawa sendiri padahal cuma baca chat biasa." },
+            { tag: "Selera Musik", msg: "Lagu-lagu yang kamu kasih selalu pas di telinga aku. Kayanya kita punya selera yang mirip." },
+            { tag: "Enak Diajak Cerita", msg: "Cuma sama kamu aku bisa cerita banyak hal tanpa ngerasa sungkan atau takut di-judge." },
+            { tag: "Humormu", msg: "Meme atau jokes yang kamu kirimin itu kadang garing, tapi entah kenapa tetep bisa bikin aku senyum." },
+            { tag: "Sabar", msg: "Kadang aku bawel banget di chat, tapi kamu tetep aja sabar nanggepin aku." },
+            { tag: "Pinter", msg: "Wawasan kamu luas banget. Ngobrol sama kamu selalu bikin aku dapet pengetahuan baru." },
+            { tag: "Perhatian", msg: "Hal-hal kecil yang kamu tanyain di chat kadang bikin aku ngerasa diperhatiin, makasih ya." },
+            { tag: "Gak Ngebosenin", msg: "Sumper, aku bisa seharian chattingan sama kamu tanpa ngerasa bosen sama sekali." },
+            { tag: "Jadi Diri Sendiri", msg: "Ngobrol sama kamu bikin aku ngerasa bebas buat jadi diri aku yang sebenernya." },
+            { tag: "Selalu Ada", msg: "Makasih udah mau sempetin waktu buat dengerin cerita-cerita aku di sela sibukmu." }
+        ];
+
+        // Populate Tags
+        const tagCloud = document.getElementById('reason-tags');
+        const detailBox = document.getElementById('reason-detail');
+
+        reasons.forEach(item => {
+            const el = document.createElement('span');
+            el.className = 'tag';
+            el.textContent = item.tag;
+            el.addEventListener('click', () => {
+                // Remove active from others
+                document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+                el.classList.add('active');
+
+                // Update detail with animation
+                detailBox.classList.remove('show');
+                setTimeout(() => {
+                    detailBox.textContent = item.msg;
+                    detailBox.classList.add('show');
+                }, 300);
+            });
+            tagCloud.appendChild(el);
+        });
+
+        // Typing Effect
+        const titleText = "Happy Valentine's Day buat Kamu";
+        const titleEl = document.getElementById('main-title');
+        titleEl.textContent = "";
+        let charIndex = 0;
+
+        function typeTitle() {
+            if (charIndex < titleText.length) {
+                titleEl.textContent += titleText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeTitle, 100);
+            }
+        }
+
+        // Loader disappearance
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.getElementById('hero-content').classList.add('show');
+                    setTimeout(typeTitle, 500); // Start typing after section shows
+                }, 800);
+            }, 1200);
+        });
+
+        // Intersection Observer
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal-box').forEach(el => obs.observe(el));
+
+        // Floating Hearts and Flowers Logic
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.className = 'floating-heart';
+            const remains = ['❤', '🌸', '🌹', '✨', '💕'];
+            el.innerHTML = remains[Math.floor(Math.random() * remains.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = '110vh';
+            el.style.color = Math.random() > 0.5 ? '#FFB6C1' : '#FF69B4';
+            el.style.fontSize = Math.random() * 20 + 15 + 'px';
+            el.style.animationDuration = Math.random() * 4 + 4 + 's';
+            el.style.opacity = Math.random() * 0.6 + 0.3;
+            document.getElementById('heart-container').appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+        setInterval(createFloatingElement, 500);
+
+
+        // Initial Scroll to Top
+        window.scrollTo(0, 0);
+
+        // Music Logic
+        const startBtn = document.getElementById('start-btn');
+        const overlay = document.getElementById('welcome-overlay');
+        const musicContainer = document.getElementById('hidden-player-container');
+        let isPlaying = false;
+
+        function startEverything() {
+            // Hide overlay
+            overlay.classList.add('hidden');
+
+            // Show Music Dock (as a heart)
+            musicContainer.classList.add('show');
+
+            // Start typing effect
+            setTimeout(typeTitle, 500);
+        }
+
+        // Toggle Music Dock Expansion
+        musicContainer.addEventListener('click', () => {
+            if (!musicContainer.classList.contains('expanded')) {
+                musicContainer.classList.add('expanded');
+                musicContainer.querySelector('#spotify-placeholder').innerHTML = `
+                    <iframe id="spotify-player" 
+                        src="https://open.spotify.com/embed/track/3hEfpBHxgieRLz4t3kLNEg?utm_source=generator&theme=0&autoplay=1" 
+                        width="100%" height="80" frameBorder="0" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                    </iframe>`;
+                isPlaying = true;
+            } else {
+                musicContainer.classList.remove('expanded');
+            }
+        });
+
+        startBtn.addEventListener('click', startEverything);
+
+        // Reveal Secret Surprise
+        const btn = document.getElementById('btn-reveal');
+        const surprisSect = document.getElementById('surprise-section');
+        const actualGift = document.getElementById('actual-gift');
+        const actualFlower = document.getElementById('actual-flower');
+        const letterContent = document.getElementById('surprise-letter-content');
+
+        btn.addEventListener('click', () => {
+            surprisSect.style.display = 'block';
+
+            // Scroll to gift
+            setTimeout(() => {
+                window.scrollTo({
+                    top: surprisSect.offsetTop - 50,
+                    behavior: 'smooth'
+                });
+            }, 100);
+
+            // Click gift interaction
+            actualGift.addEventListener('click', () => {
+                actualGift.classList.add('open');
+
+                setTimeout(() => {
+                    actualGift.style.display = 'none';
+                    actualFlower.style.display = 'block';
+
+                    // Explosions
+                    for (let i = 0; i < 40; i++) {
+                        setTimeout(createFloatingElement, i * 40);
+                    }
+
+                    // Show letter after flower blooms
+                    setTimeout(() => {
+                        letterContent.style.display = 'block';
+                        window.scrollTo({
+                            top: letterContent.offsetTop - 50,
+                            behavior: 'smooth'
+                        });
+                    }, 2500);
+                }, 500);
+            });
+
+            btn.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>
